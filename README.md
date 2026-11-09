@@ -63,6 +63,10 @@ service verification. An overview index is as follows:
   [docs/manual/README.md](docs/manual/README.md). It records the changes made
   to rhel-lab00 before Ansible automation was introduced.
 
+**Note:** The [INDEX](/INDEX.md) is a helpful way to navigate to any of the
+Markdown documentation files and it gives a brief synopsis of what each goes
+over.
+
 ## Architecture
 
 The design of this project is geared towards replicating enterprise systems as
@@ -83,3 +87,5 @@ consists of:
   VM at a time.
 - There is currently no NAS or shared storage.
 - All machines are on a power grid that suffers from frequent power outages.
+- Due to the lower physical security of a homelab, all nodes will use FDE by
+  default.
