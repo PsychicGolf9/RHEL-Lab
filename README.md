@@ -42,8 +42,8 @@ these standards:
 | Architecture | | X | | |
 | Ansible | | | X | |
 | Terraform | X | | | |
-| CI/CD | | X | | |
-| Security | | | X | |
+| CI/CD | X | | | |
+| Security | | X | | |
 | Containerization | X | | | |
 | Kubernetes | X | | | |
 | Monitoring | X | | | |
