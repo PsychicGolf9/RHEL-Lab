@@ -1,0 +1,3 @@
+auto_update_install_calendar: "Sun *-*-* 23:00"
+auto_update_reboot_calendar: "Mon *-*-* 02:00"
+auto_update_upgrade_type: default

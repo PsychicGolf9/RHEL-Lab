@@ -1,0 +1,10 @@
+[Unit]
+Description=Weekly reboot window for pending updates
+
+[Timer]
+OnCalendar={{ auto_update_reboot_calendar }}
+AccuracySec=1min
+Persistent=false
+
+[Install]
+WantedBy=timers.target

@@ -1,0 +1,61 @@
+- name: Ensure this is Rocky 9
+  ansible.builtin.assert:
+    that:
+      - ansible_distribution == "Rocky"
+      - ansible_distribution_major_version == "9"
+    fail_msg: "This role only supports Rocky 9."
+
+- name: Install dnf-automatic and needs-restarting
+  ansible.builtin.dnf:
+    name:
+      - dnf-automatic
+      - dnf-utils
+    state: present
+
+- name: Configure dnf-automatic
+  ansible.builtin.template:
+    src: dnf-automatic.conf.j2
+    dest: /etc/dnf/automatic.conf
+    owner: root
+    group: root
+    mode: "600"
+
+- name: Create drop-in directory for install timer
+  ansible.builtin.file:
+    path: /etc/systemd/system/dnf-automatic-install-timer.d
+    state: directory
+    mode: "755"
+
+- name: Set the update schedule for the timer
+  ansible.builtin.template:
+    src: dnf-automatic-install.timer.override.conf.j2
+    dest: /etc/systemd/system/dnf-automatic-install-timer.d/schedule.conf
+    mode: "600"
+  notify: reload systemd
+
+- name: Install the reboot-if-needed service
+  ansible.builtin.template:
+    src: reboot-if-needed.service.j2
+    dest: /etc/systemd/system/reboot-if-needed.service
+    mode: "600"
+  notify: reload systemd
+
+- name: Install reboot window timer
+  ansible.builtin.template:
+    src: reboot-if-needed.timer.j2
+    dest: /etc/systemd/system/reboot-if-needed.timer
+    mode: "600"
+  notify: reload systemd
+
+- name: Flush handlers before enabling
+  ansible.builtin.meta:
+    flush_handlers
+
+- name: Enable and start update and reboot timers
+  ansible.builtin.systemd_service:
+    name: "{{ item }}"
+    enabled: true
+    state: started
+  loop:
+    - dnf-automatic-install.timer
+    - reboot-if-needed.timer

@@ -1,0 +1,7 @@
+[Unit]
+Description=Reboot host if required by updates
+
+[Service]
+Type=oneshot
+ExecStart=/bin/sh -C 'if ! /usr/bin/needs-restarting -r >/dev/null; \
+then /usr/bin/systemctl reboot; fi'

@@ -1,0 +1,6 @@
+- name: Configure automatic updates
+  hosts: servers
+  become: true
+
+  roles:
+    - auto_update

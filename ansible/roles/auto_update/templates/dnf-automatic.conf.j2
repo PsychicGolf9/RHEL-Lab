@@ -1,0 +1,11 @@
+[commands]
+upgrade_type = {{ auto_update_upgrade_type }}
+random_sleep = 0
+network_online_timeout = 60
+download_updates = yes
+apply_updates = yes
+# Reboots aren't handled here, they're handled by the if-needed timer
+reboot = never
+
+[emitters]
+emit_via = stdio
